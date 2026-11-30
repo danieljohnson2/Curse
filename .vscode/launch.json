@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // curse is an ncurses program, so it needs a real terminal:
+            // it runs in the integrated terminal, not the Debug Console.
+            "name": "Debug curse",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/curse",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "terminal": "integrated",
+            "env": { "TERM": "xterm-256color" },
+            "preLaunchTask": "build"
+        }
+    ]
+}

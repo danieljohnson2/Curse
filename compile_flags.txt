@@ -1,0 +1,5 @@
+-Wall
+-Wextra
+-Wdouble-promotion
+--pedantic
+--std=gnu99
