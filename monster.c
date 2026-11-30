@@ -297,19 +297,19 @@ attack_bump_action (Thing * actor, Thing * target)
     target->hp -= dmg;
 
     char msg[MESSAGE_SIZE];
-    char equip_msg[MESSAGE_SIZE] = "";
+    char equip_msg[NAME_SIZE + 8] = "";  /* " with " + name */
 
     if (weapon != NULL)
-        sprintf (equip_msg, " with %s", weapon->name);
+        snprintf (equip_msg, sizeof equip_msg, " with %s", weapon->name);
 
     if (dmg == 0)
     {
-        sprintf (msg, "%s misses %s%s.", actor->name, target->name,
+        snprintf (msg, sizeof msg, "%s misses %s%s.", actor->name, target->name,
                  equip_msg);
     }
     else if (target->hp > 0)
     {
-        sprintf (msg, "%s hits %s for %d%s!", actor->name, target->name, dmg,
+        snprintf (msg, sizeof msg, "%s hits %s for %d%s!", actor->name, target->name, dmg,
                  equip_msg);
     }
     else
@@ -335,7 +335,7 @@ attack_bump_action (Thing * actor, Thing * target)
             remove_thing (item);
         }
 
-        sprintf (msg, "%s killed %s%s!", actor->name, target->name,
+        snprintf (msg, sizeof msg, "%s killed %s%s!", actor->name, target->name,
                  equip_msg);
 
         remove_thing (target);
